@@ -49,9 +49,9 @@
 
 ### Step 1: Install the Skill / 安装本 Skill
 
-将本 Skill 目录放入 TRAE 项目的 `.trae/skills/` 下。
+按照 TRAE 常规流程安装 Skill 到项目下。
 
-Place this Skill directory under `.trae/skills/` in your TRAE project.
+Install the Skill to your project following the standard TRAE workflow.
 
 ### Step 2: Just Talk / 对 TRAE 说话
 
@@ -112,14 +112,14 @@ After Agents are loaded, the Skill **auto-executes** everything: connectivity ch
 
 ```mermaid
 graph TD
-    A["💬 User says: '帮我安装AC范式'"] --> B["📋 Skill outputs 2 Agent URLs"]
-    B --> C["👆 User clicks & loads Agents (manual)"]
-    C --> D{"🔗 Agents connected?"}
-    D -->|✅ Yes| E["🐍 Python deploy script"]
-    D -->|❌ No| F["📝 LLM file-by-file fallback"]
-    E --> G["🔐 MD5 integrity check"]
+    A["💬 User says '帮我安装AC范式' / Deploy AC"] --> B["📋 Skill 输出 2 个 Agent 链接 / Outputs 2 Agent URLs"]
+    B --> C["👆 用户点击加载 Agent（手动）/ Click & load Agents (manual)"]
+    C --> D{"🔗 Agent 已连接？/ Agents connected?"}
+    D -->|✅ Yes / 是| E["🐍 Python 自动部署 / Python deploy script"]
+    D -->|❌ No / 否| F["📝 LLM 逐文件降级写入 / LLM file-by-file fallback"]
+    E --> G["🔐 MD5 完整性校验 / MD5 integrity check"]
     F --> G
-    G --> H["✅ Deployment complete!"]
+    G --> H["✅ 部署完成 / Deployment complete!"]
 
     style A fill:#2563eb,color:#fff
     style C fill:#f59e0b,color:#000
@@ -177,10 +177,10 @@ All source files are bundled inside this Skill. No external network, no extra re
 
 | Level | Condition / 条件 | Method / 方式 | Speed / 速度 |
 |:---:|:---|:---|:---:|
-| **L1** | Python 可用 | 自动脚本部署 Auto-script deploy | ⚡ Fast |
-| **L2** | Python 不可用 / 脚本失败 | LLM 逐文件读取并写入 LLM file-by-file | 🐢 Slower |
-| **L3** | RunCommand 不可用 | 输出 CLI 命令供用户手工运行 Output CLI for manual | 🖐️ Manual |
-| **L4** | 全部路径耗尽 | 渐进式引导人类逐文件部署 Progressive manual guidance | 🖐️ Manual |
+| **L1** | Python 可用 | 自动脚本部署 Auto-script deploy | ⚡ 快 / Fast |
+| **L2** | Python 不可用 / 脚本失败 | LLM 逐文件读取并写入 LLM file-by-file | 🐢 较慢 / Slower |
+| **L3** | RunCommand 不可用 | 输出 CLI 命令供用户手工运行 Output CLI for manual | 🖐️ 手动 / Manual |
+| **L4** | 全部路径耗尽 | 渐进式引导人类逐文件部署 Progressive manual guidance | 🖐️ 手动 / Manual |
 
 > 💡 **强烈建议在已安装 Python 3.x 的环境中部署。**
 > 💡 **Strongly recommend deploying with Python 3.x installed.**
@@ -195,11 +195,11 @@ After deployment, verify these five items in TRAE:
 
 | # | 验证项 Verification Item | Expected / 预期 |
 |:---:|:---|:---|
-| 1 | 输入 `/` 查看 Skill 列表 | 12 个 AC 范式 Skill 可见 |
-| 2 | `.trae/rules/` 目录 | 8 个 rules 文件 |
-| 3 | `.trae/skills/` 目录 | 12 个 Skill 目录 |
-| 4 | `.trae/documents/AC核文件/` 目录 | 4 个核文件 |
-| 5 | `.trae/AC范式架构pipeline/` 目录 | 完整目录树 |
+| 1 | 输入 `/` 查看 Skill 列表 / Type `/` to list Skills | 12 个 AC 范式 Skill 可见 / 12 AC Skills visible |
+| 2 | `.trae/rules/` 目录 / `.trae/rules/` directory | 8 个 rules 文件 / 8 rule files |
+| 3 | `.trae/skills/` 目录 / `.trae/skills/` directory | 12 个 Skill 目录 / 12 Skill directories |
+| 4 | `.trae/documents/AC核文件/` 目录 / Core docs directory | 4 个核文件 / 4 core documents |
+| 5 | `.trae/AC范式架构pipeline/` 目录 / Pipeline directory | 完整目录树 / Full directory tree |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=12,13,14&height=1" width="100%" />
 
@@ -226,12 +226,12 @@ After deployment, verify these five items in TRAE:
 
 ## 📊 Deployment Checklist / 部署清单速查
 
-| Component | Path | Count | Ready-to-Use? |
+| 组件 / Component | 路径 / Path | 数量 / Count | 即装即用？ / Ready-to-Use? |
 |:---|:---|:---:|:---:|
-| Rules | `.trae/rules/` | 8 | ✅ 即用 |
-| Skills | `.trae/skills/` | 12 | ✅ 即用 |
-| 核文件 / Core Docs | `.trae/documents/AC核文件/` | 4 | ✅ 即用 |
-| Pipeline | `.trae/AC范式架构pipeline/` | 1 tree | ⚠️ 需配 API Key |
+| 规则 / Rules | `.trae/rules/` | 8 | ✅ 即用 / Ready |
+| 技能 / Skills | `.trae/skills/` | 12 | ✅ 即用 / Ready |
+| 核文件 / Core Docs | `.trae/documents/AC核文件/` | 4 | ✅ 即用 / Ready |
+| 流水线 / Pipeline | `.trae/AC范式架构pipeline/` | 1 tree | ⚠️ 需配 API Key / Needs API Key |
 
 ---
 
